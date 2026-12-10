@@ -6,13 +6,13 @@ metadata:
   name: prometheus-kube-state-metrics
   namespace: monitoring
   labels:    
-    helm.sh/chart: kube-state-metrics-9.1.1
+    helm.sh/chart: kube-state-metrics-9.2.0
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/component: metrics
     app.kubernetes.io/part-of: kube-state-metrics
     app.kubernetes.io/name: kube-state-metrics
     app.kubernetes.io/instance: prometheus
-    app.kubernetes.io/version: "2.20.0"
+    app.kubernetes.io/version: "2.21.0"
     release: prometheus
   annotations:
 spec:
