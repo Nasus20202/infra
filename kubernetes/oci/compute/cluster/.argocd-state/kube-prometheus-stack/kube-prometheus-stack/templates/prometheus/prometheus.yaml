@@ -10,9 +10,9 @@ metadata:
     
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/instance: prometheus
-    app.kubernetes.io/version: "95.0.0"
+    app.kubernetes.io/version: "96.2.1"
     app.kubernetes.io/part-of: kube-prometheus-stack
-    chart: kube-prometheus-stack-95.0.0
+    chart: kube-prometheus-stack-96.2.1
     release: "prometheus"
     heritage: "Helm"
 spec:
@@ -24,9 +24,9 @@ spec:
         port: http-web
         pathPrefix: "/"
         apiVersion: v2
-  image: "quay.io/prometheus/prometheus:v3.16.0-distroless"
+  image: "quay.io/prometheus/prometheus:v3.17.0-distroless"
   imagePullPolicy: "IfNotPresent"
-  version: "v3.16.0-distroless"
+  version: "v3.17.0-distroless"
   additionalArgs:
     - name: enable-feature
       value: native-histograms
