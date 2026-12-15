@@ -5,10 +5,10 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: longhorn
-    helm.sh/chart: longhorn-1.13.0
+    helm.sh/chart: longhorn-1.13.1
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/instance: longhorn
-    app.kubernetes.io/version: v1.13.0
+    app.kubernetes.io/version: v1.13.1
     app: longhorn-global-manager
   name: longhorn-global-manager
   namespace: longhorn-system
@@ -21,15 +21,15 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: longhorn
-        helm.sh/chart: longhorn-1.13.0
+        helm.sh/chart: longhorn-1.13.1
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/instance: longhorn
-        app.kubernetes.io/version: v1.13.0
+        app.kubernetes.io/version: v1.13.1
         app: longhorn-global-manager
     spec:
       containers:
       - name: longhorn-global-manager
-        image: docker.io/longhornio/longhorn-manager:v1.13.0
+        image: docker.io/longhornio/longhorn-manager:v1.13.1
         imagePullPolicy: IfNotPresent
         command:
         - longhorn-manager
