@@ -6,12 +6,12 @@ metadata:
   name: cert-manager-cainjector
   labels:
     app: cainjector
-    app.kubernetes.io/name: cainjector
+    app.kubernetes.io/component: cainjector
     app.kubernetes.io/instance: cert-manager
-    app.kubernetes.io/component: "cainjector"
-    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.4
+    app.kubernetes.io/name: cainjector
+    app.kubernetes.io/version: v1.22.0
+    helm.sh/chart: cert-manager-v1.22.0
 rules:
   - apiGroups: ["cert-manager.io"]
     resources: ["certificates"]
@@ -40,12 +40,12 @@ metadata:
   name: cert-manager-cainjector
   labels:
     app: cainjector
-    app.kubernetes.io/name: cainjector
+    app.kubernetes.io/component: cainjector
     app.kubernetes.io/instance: cert-manager
-    app.kubernetes.io/component: "cainjector"
-    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.4
+    app.kubernetes.io/name: cainjector
+    app.kubernetes.io/version: v1.22.0
+    helm.sh/chart: cert-manager-v1.22.0
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
@@ -66,21 +66,18 @@ metadata:
   namespace: kube-system
   labels:
     app: cainjector
-    app.kubernetes.io/name: cainjector
+    app.kubernetes.io/component: cainjector
     app.kubernetes.io/instance: cert-manager
-    app.kubernetes.io/component: "cainjector"
-    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.4
+    app.kubernetes.io/name: cainjector
+    app.kubernetes.io/version: v1.22.0
+    helm.sh/chart: cert-manager-v1.22.0
 rules:
-  # Used for leader election by the controller
-  # cert-manager-cainjector-leader-election is used by the CertificateBased injector controller
-  #   see cmd/cainjector/start.go#L113
-  # cert-manager-cainjector-leader-election-core is used by the SecretBased injector controller
-  #   see cmd/cainjector/start.go#L137
+  # Used for leader election by the cainjector manager, see LeaderElectionID
+  # in cmd/cainjector/app/controller.go
   - apiGroups: ["coordination.k8s.io"]
     resources: ["leases"]
-    resourceNames: ["cert-manager-cainjector-leader-election", "cert-manager-cainjector-leader-election-core"]
+    resourceNames: ["cert-manager-cainjector-leader-election"]
     verbs: ["get", "update", "patch"]
   - apiGroups: ["coordination.k8s.io"]
     resources: ["leases"]
@@ -89,7 +86,7 @@ rules:
 
 ---
 # Source: cert-manager/templates/cainjector-rbac.yaml
-# grant cert-manager permission to manage the leaderelection configmap in the
+# grant cainjector permission to manage its leader election lease in the
 # leader election namespace
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
@@ -98,12 +95,12 @@ metadata:
   namespace: kube-system
   labels:
     app: cainjector
-    app.kubernetes.io/name: cainjector
+    app.kubernetes.io/component: cainjector
     app.kubernetes.io/instance: cert-manager
-    app.kubernetes.io/component: "cainjector"
-    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.4
+    app.kubernetes.io/name: cainjector
+    app.kubernetes.io/version: v1.22.0
+    helm.sh/chart: cert-manager-v1.22.0
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
