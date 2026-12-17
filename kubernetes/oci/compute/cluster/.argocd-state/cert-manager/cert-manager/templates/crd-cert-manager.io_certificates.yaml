@@ -11,9 +11,9 @@ metadata:
     app.kubernetes.io/name: "cert-manager"
     app.kubernetes.io/instance: "cert-manager"
     app.kubernetes.io/component: "crds"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 spec:
   group: cert-manager.io
   names:
@@ -470,7 +470,8 @@ spec:
                       description: |-
                         Size is the key bit size of the corresponding private key for this certificate.
 
-                        If `algorithm` is set to `RSA`, valid values are `2048`, `4096` or `8192`,
+                        If `algorithm` is set to `RSA`, valid values are between `2048` and `8192`,
+                        for example `2048`, `3072` or `4096`,
                         and will default to `2048` if not specified.
                         If `algorithm` is set to `ECDSA`, valid values are `256`, `384` or `521`,
                         and will default to `256` if not specified.
