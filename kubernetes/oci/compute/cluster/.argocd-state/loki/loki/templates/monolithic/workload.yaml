@@ -6,7 +6,7 @@ metadata:
   name: "loki"
   namespace: "monitoring"
   labels:
-    helm.sh/chart: loki-22.4.0
+    helm.sh/chart: loki-22.4.1
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
     app.kubernetes.io/version: "3.7.11"
@@ -27,7 +27,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/config: f7c1edd88f4d96e9d427e82c501134dd2aba9e495eae14aa99369e84ba000a2a
+        checksum/config: acd7f0e9b5d3e7414066d749bc00cea4354586756bc98da195fd1a7ed3e0f6c4
         storage/size: 5Gi
         kubectl.kubernetes.io/default-container: "loki"
       labels:
