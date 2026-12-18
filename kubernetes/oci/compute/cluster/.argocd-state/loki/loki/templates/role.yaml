@@ -1,0 +1,17 @@
+---
+# Source: loki/templates/role.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: loki
+  namespace: "monitoring"
+  labels:
+    helm.sh/chart: loki-22.5.0
+    app.kubernetes.io/name: loki
+    app.kubernetes.io/instance: loki
+    app.kubernetes.io/version: "3.7.11"
+rules:
+  - apiGroups: [""] # "" indicates the core API group
+    resources: ["configmaps","secrets"]
+    verbs: ["get", "watch", "list"]
+
